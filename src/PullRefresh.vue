@@ -32,15 +32,15 @@
 <script setup lang="ts">
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 
-interface Props {
-	modelValue: boolean;
-	pullingText?: string;
-	loosingText?: string;
-	loadingText?: string;
-	headerHeight?: number;
-	animationDuration?: number;
-	damping?: number;
-	disabled?: boolean;
+export interface PullRefreshProps {
+  modelValue: boolean
+  pullingText?: string
+  loosingText?: string
+  loadingText?: string
+  headerHeight?: number
+  animationDuration?: number
+  damping?: number
+  disabled?: boolean
 }
 
 type PullStatus = 'normal' | 'pulling' | 'loosing' | 'loading';
@@ -53,7 +53,7 @@ interface Emits {
 const rootRef = ref<HTMLDivElement>();
 const scrollerRef = ref<HTMLDivElement>();
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<PullRefreshProps>(), {
 	modelValue: false,
 	pullingText: '下拉即可刷新...',
 	loosingText: '释放即可刷新...',
@@ -202,5 +202,4 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-@import url('./pull-refresh.css');
 </style>

@@ -1,6 +1,6 @@
 {
   "name": "vue3-pull-refresh",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "A Vue3 pull-to-refresh component",
   "type": "module",
   "main": "dist/index.umd.js",
