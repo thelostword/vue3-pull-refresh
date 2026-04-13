@@ -31,19 +31,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue';
-
-export interface PullRefreshProps {
-  modelValue: boolean
-  pullingText?: string
-  loosingText?: string
-  loadingText?: string
-  headerHeight?: number
-  animationDuration?: number
-  damping?: number
-  disabled?: boolean
-}
-
-type PullStatus = 'normal' | 'pulling' | 'loosing' | 'loading';
+import type { PullRefreshProps, PullStatus } from './types';
 
 interface Emits {
 	(e: 'update:modelValue', v: boolean): void;

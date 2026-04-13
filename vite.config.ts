@@ -16,11 +16,12 @@ export default defineConfig({
     lib: {
       entry: 'src/index.ts',
       name: 'Vue3PullRefresh',
-      fileName: (format) => `index.${format}.js`,
+      fileName: (format) => (format === 'umd' ? 'index.umd.cjs' : `index.${format}.js`),
     },
     rollupOptions: {
       external: ['vue'],
       output: {
+        exports: 'named',
         globals: {
           vue: 'Vue',
         },
